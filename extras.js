@@ -39,7 +39,10 @@ function tryAdd(n){if(!addVideos()&&n<40)setTimeout(function(){tryAdd(n+1)},300)
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){tryAdd(0)});else tryAdd(0);
 })();
 
-/* App download block - page React se banti hai, isliye block yahan se lagta hai */
+/* App download block.
+   It lives here, in extras.js, and not in index.html, because the page builds
+   its own markup on load and wipes any block typed into index.html.
+   Do not move it into index.html - it will vanish. */
 function ztAppBlock(){
   try{
     if(document.getElementById("ztApp"))return;
