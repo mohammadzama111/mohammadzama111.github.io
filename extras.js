@@ -39,7 +39,6 @@ function tryAdd(n){if(!addVideos()&&n<40)setTimeout(function(){tryAdd(n+1)},300)
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){tryAdd(0)});else tryAdd(0);
 })();
 
-
 /* App download block - page React se banti hai, isliye block yahan se lagta hai */
 function ztAppBlock(){
   try{
@@ -48,13 +47,11 @@ function ztAppBlock(){
     s.id="ztApp";
     s.className="scroll-mt-28 pt-20";
     s.innerHTML='<div class="reveal  mb-10 text-center"><p class="text-xs font-semibold uppercase tracking-[0.25em] text-indigo-600">App</p><h2 class="font-display mt-2 text-3xl font-bold sm:text-4xl">Get the app</h2><p class="mx-auto mt-3 max-w-xl text-slate-500">This portfolio as an Android app.</p></div><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"><div class="reveal  flex"><article class="glass lift group relative flex w-full flex-col overflow-hidden rounded-3xl p-6"><div class="relative flex flex-1 flex-col"><div class="flex items-start justify-between"><div class="flex h-14 w-14 items-center justify-center rounded-2xl border border-white bg-white/80 shadow-sm text-3xl">\uD83D\uDCF1</div><span class="rounded-full border border-slate-200 bg-white/70 px-3 py-1 text-xs text-slate-600">Android</span></div><h3 class="font-display mt-5 text-xl font-bold">Mohammad Zama app</h3><p class="mt-1 text-xs font-semibold uppercase tracking-widest text-indigo-600">version 1.0.0 - 177 KB</p><p class="mt-1.5 text-sm leading-relaxed text-slate-600">Android 5.0 or newer</p><a class="zt-btn mt-4 inline-flex items-center gap-2" href="/apk/bio-1.0.0.apk" download>Download APK</a></div></article></div></div>';
+    var rv=s.querySelectorAll(".reveal");
+    for(var i=0;i<rv.length;i++){rv[i].classList.remove("reveal");rv[i].style.opacity="1";rv[i].style.transform="none";}
     document.body.appendChild(s);
   }catch(e){}
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ztAppBlock);else ztAppBlock();
 window.addEventListener("load",ztAppBlock);
 try{new MutationObserver(ztAppBlock).observe(document.body,{childList:true});}catch(e){}
-
-/* block ko page ke reveal-animation se bahar rakho */
-(function(){function ztFix(){var s=document.getElementById("ztApp");if(!s)return;var r=s.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.remove("reveal");r[i].style.opacity="1";r[i].style.transform="none";}}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ztFix);else ztFix();window.addEventListener("load",ztFix);setTimeout(ztFix,800);setTimeout(ztFix,2500);})();
