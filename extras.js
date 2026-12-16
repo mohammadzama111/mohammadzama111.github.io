@@ -54,3 +54,7 @@ function ztAppBlock(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ztAppBlock);else ztAppBlock();
 window.addEventListener("load",ztAppBlock);
 try{new MutationObserver(ztAppBlock).observe(document.body,{childList:true});}catch(e){}
+
+/* block ko page ke reveal-animation se bahar rakho */
+(function(){function ztFix(){var s=document.getElementById("ztApp");if(!s)return;var r=s.querySelectorAll(".reveal");for(var i=0;i<r.length;i++){r[i].classList.remove("reveal");r[i].style.opacity="1";r[i].style.transform="none";}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",ztFix);else ztFix();window.addEventListener("load",ztFix);setTimeout(ztFix,800);setTimeout(ztFix,2500);})();
