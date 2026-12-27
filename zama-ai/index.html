@@ -233,7 +233,19 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
 
   // system prompt bina: model apne aap Roman Hindi me jawab deta hai, aur bina prompt
   // jawab seedha aata hai (prompt lagane par model shayari/motivational lines likhne lagta tha)
-  function msgsWithLang(messages){ return messages; }
+  var SYS = "You are a practical assistant. Answer the user's question directly and factually in 3 sentences or fewer. Write in the same language and script the user wrote in (Roman Hindi if they wrote Roman Hindi). Never write poetry, shayari, quotes or motivational lines. No preamble.";
+  function msgsWithLang(messages){
+    if (messages.some(function(m){ return m.role === "system"; })) return messages;
+    return [{role:"system", content:SYS}].concat(messages);
+  }
+
+  // chhote model kabhi shayari likh deta hai - us par ek baar sakht instruction se dobara
+  var POETIC = /\b(zindagi|zindgi|sapne|sapna|dil|mohabbat|raah|safar|bikhraav|destiny|soul)\b/i;
+  function looksPoetic(t){
+    if (!t) return false;
+    if (t.length > 320) return false;
+    return POETIC.test(t);
+  }
 
   function askOnce(messages){
     var t0 = Date.now();
@@ -261,7 +273,11 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
   function ask(messages, onWait){
     var waits = [0, 5000, 12000, 25000];
     function attempt(i){
-      return enqueue(function(){ return askOnce(messages); }).catch(function(e){
+      return enqueue(function(){ return askOnce(messages); }).then(function(out){
+        if (!looksPoetic(out.text) || i > 0) return out;
+        var strict = [{role:"system", content:"Answer factually and plainly. No poetry, no motivational lines. 2 short sentences maximum."}].concat(messages.filter(function(m){ return m.role !== "system"; }));
+        return sleep(1500).then(function(){ return askOnce(strict); }).then(function(o2){ return looksPoetic(o2.text) ? out : o2; }).catch(function(){ return out; });
+      }).catch(function(e){
         var retryable = (e.status === 402 || e.status === 429 || e.status === 503 || e.status === 502 || /khaali/.test(e.message));
         if (!retryable || i >= waits.length - 1) {
           if (e.status === 503) e.message = "server busy (503) - thodi der baad dobara";
