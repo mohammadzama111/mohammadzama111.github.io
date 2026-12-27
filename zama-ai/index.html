@@ -81,7 +81,7 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
   </section>
 
   <section class="pane" id="pane-classic" hidden>
-    <div class="note"><b>Ek prompt, teen tarah ke jawab.</b> Free server hai, is liye teen jawab 20-40 second me aate hain (ek ke baad ek). Teeno ek hi free model se aate hain, par teen alag instruction se: chhota, sikhane wala, aur step-by-step. Jo best lage usko vote karo.</div>
+    <div class="note"><b>Ek prompt, teen tareeke.</b> <b>Ek hi free model</b> teen alag instruction se jawab deta hai: seedha 3 line, example ke saath, aur numbered steps. Teen companies nahi hain - free me wahi ek model milta hai. Free server hai, is liye jawab ek ke baad ek aate hain (20-40 s). Jo best lage usko vote karo.</div>
     <div class="cards" id="classicCards"></div>
   </section>
 
@@ -219,14 +219,26 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
     }, wait);
   }
 
+  function msgsWithLang(messages){
+    var hasSys = messages.some(function(m){ return m.role === "system"; });
+    if (hasSys) return messages;
+    return [{role:"system", content:"Reply in Roman Hindi (Latin letters, never Devanagari) unless the user asks for another language."}].concat(messages);
+  }
+
   function askOnce(messages){
     var t0 = Date.now();
     return fetch(API, {
       method: "POST",
       headers: {"content-type": "application/json"},
-      body: JSON.stringify({model: MODEL, messages: messages, referrer: "zama-ai"})
+      body: JSON.stringify({model: MODEL, messages: msgsWithLang(messages), referrer: "zama-ai"})
     }).then(function(r){
-      if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; }
+      if (!r.ok) {
+        var e = new Error("HTTP " + r.status);
+        e.status = r.status;
+        var ra = parseInt(r.headers.get("retry-after") || "0", 10);
+        if (ra > 0) e.retryAfter = ra;
+        throw e;
+      }
       return r.json();
     }).then(function(d){
       var c = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
@@ -235,18 +247,22 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
     });
   }
 
-  // free server kabhi busy hota hai (429/503) - do baar intezaar karke phir try
-  function ask(messages){
+  // free server busy (429/503) ya quota (402) - dono par khud retry, user ko dabana na pade
+  function ask(messages, onWait){
     var waits = [0, 5000, 12000, 25000];
     function attempt(i){
       return enqueue(function(){ return askOnce(messages); }).catch(function(e){
-        var retryable = (e.status === 429 || e.status === 503 || e.status === 502 || /khaali/.test(e.message));
+        var retryable = (e.status === 402 || e.status === 429 || e.status === 503 || e.status === 502 || /khaali/.test(e.message));
         if (!retryable || i >= waits.length - 1) {
           if (e.status === 503) e.message = "server busy (503) - thodi der baad dobara";
           if (e.status === 429) e.message = "free limit (429) - 30-60 second baad dobara";
+          if (e.status === 402) e.message = "free quota khatam - thodi der baad dobara";
           throw e;
         }
-        return sleep(waits[i + 1]).then(function(){ return attempt(i + 1); });
+        // 402 par server ka retry-after maano (default 45 s), baaki par apni backoff
+        var wait = e.status === 402 ? Math.min(90, e.retryAfter || 45) : waits[i + 1];
+        if (onWait) onWait(wait);
+        return sleep(wait * 1000).then(function(){ return attempt(i + 1); });
       });
     }
     return attempt(0);
@@ -258,7 +274,10 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
     var i = state.chat.push({role:"assistant", content:"…", pending:true}) - 1;
     renderChat();
     var msgs = state.chat.filter(function(m){ return !m.pending; }).map(function(m){ return {role:m.role, content:m.content}; });
-    ask(msgs).then(function(out){
+    ask(msgs, function(wait){
+      state.chat[i] = {role:"assistant", content:"Quota - " + wait + " second me khud try hoga, tumhe kuch dabana nahi padega."};
+      renderChat();
+    }).then(function(out){
       state.chat[i] = {role:"assistant", content:out.text, model:out.model, ms:out.ms};
     }).catch(function(e){
       state.chat[i] = {role:"assistant", content:"Nahi chala: " + e.message + ". Dobara try karo (free model par kabhi-kabhi limit lagti hai)."};
@@ -271,14 +290,18 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
 
   /* ---------- classic ---------- */
   var STYLES = [
-    {id:"short", name:"Chhota jawab", sys:"Answer in 2-3 short sentences, Roman Hindi, seedha point. No preamble."},
-    {id:"teach", name:"Sikhane wala", sys:"Explain like a patient teacher in Roman Hindi. Simple example, then the reason. 120 words max."},
-    {id:"steps", name:"Step-by-step", sys:"Give numbered steps in Roman Hindi. Each step one line, concrete action. No intro, no closing."}
+    {id:"short", name:"Seedha jawab (3 line)", sys:"Answer in Roman Hindi (Latin letters, never Devanagari) in at most 3 lines. No preamble, no example, no closing. Just the answer."},
+    {id:"teach", name:"Example ke saath", sys:"Explain in Roman Hindi (Latin letters, never Devanagari) like a patient teacher. Start with one everyday simple example (roza-marra ki zindagi se), then why it matters. 120 words max. No numbered list."},
+    {id:"steps", name:"Step-by-step (numbered)", sys:"Give only numbered steps in Roman Hindi (Latin letters, never Devanagari). Each step one line, one concrete action. No intro, no example, no closing paragraph."}
   ];
   function renderClassic(prompt, outs){
     var box = $("classicCards");
     box.innerHTML = STYLES.map(function(s){
       var o = outs && outs[s.id];
+      if (o && o.waitUntil){
+        var left = Math.max(0, Math.ceil((o.waitUntil - Date.now()) / 1000));
+        o = {err: "quota - " + left + " s me khud try hoga"};
+      }
       var body = !o ? '<span class="spin"></span> <span class="small">free server ka jawab aane ka intezaar…</span>' : (o.err ? '<span style="color:var(--warn)">' + esc(o.err) + '</span> <button class="vote" data-again="' + s.id + '">Dobara</button>' : md(o.text));
       var meta = o && !o.err ? (o.ms/1000).toFixed(1) + "s" : "";
       var voted = state.votes[s.id] === prompt ? "true" : "false";
@@ -305,15 +328,25 @@ textarea{flex:1;min-height:46px;max-height:120px;resize:none;background:var(--ca
       .then(function(){ renderClassic(prompt, outs); });
   }
 
+  var classicTick = null;
   function runClassic(prompt){
     var outs = {};
     renderClassic(prompt, outs);
+    if (classicTick) clearInterval(classicTick);
+    classicTick = setInterval(function(){
+      var waiting = STYLES.some(function(x){ return outs[x.id] && outs[x.id].waitUntil && outs[x.id].waitUntil > Date.now(); });
+      renderClassic(prompt, outs);
+      if (!waiting){ clearInterval(classicTick); classicTick = null; }
+    }, 1000);
     // teen saath me bhejne par free server 503 deta hai - ek ke baad ek, thode gap se
     var i = 0;
     function next(){
       if (i >= STYLES.length) return;
       var s = STYLES[i++];
-      ask([{role:"system", content:s.sys}, {role:"user", content:prompt}]).then(function(o){
+      ask([{role:"system", content:s.sys}, {role:"user", content:prompt}], function(wait){
+        outs[s.id] = {waitUntil: Date.now() + wait * 1000};
+        renderClassic(prompt, outs);
+      }).then(function(o){
         outs[s.id] = o;
       }).catch(function(e){
         outs[s.id] = {err:"nahi chala: " + e.message};
