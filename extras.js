@@ -1,3 +1,4 @@
+try{var _st=document.createElement("style");_st.textContent='footer span[style*="uppercase"]{color:#475569!important;opacity:1!important}';document.head.appendChild(_st)}catch(e){}
 (function(){
 function init(){
  if(document.getElementById("zx"))return;
@@ -30,7 +31,7 @@ function addVideos(){
  d.innerHTML='<div class="c"><small>LATEST</small><h2>Latest from Ahkam Seekho</h2><p>New one-minute Islamic videos.</p><div class="g" id="zvg"></div><div class="b"><a class="p" href="https://www.youtube.com/@ahkamseekho">Watch on YouTube</a><a href="https://www.instagram.com/ahkamseekho/">Follow on Instagram</a><a href="/about.html">About Zama</a></div></div>';
  f.parentNode.insertBefore(d,f);
  var fb=[["QOKx4RExxts","Wasila shirk hai? Quran aur Hadees ka jawab"],["8V0nz1AKGds","Niyyat zubaan se bolna zaroori hai ya nahi?"],["3uh5FhPZzFg","Niyyat kahan wajib hai aur kahan nahi?"]];
- function show(items){var g=document.getElementById("zvg");g.innerHTML="";items.slice(0,3).forEach(function(it){var a=document.createElement("a");a.className="v";a.href="https://www.youtube.com/shorts/"+it[0];a.target="_blank";a.rel="noopener";var im=document.createElement("img");im.loading="lazy";im.alt=it[1];im.src="https://i.ytimg.com/vi/"+it[0]+"/hqdefault.jpg";var sp=document.createElement("span");sp.textContent=it[1];a.appendChild(im);a.appendChild(sp);g.appendChild(a)})}
+ function show(items){var g=document.getElementById("zvg");g.innerHTML="";items.slice(0,3).forEach(function(it){var a=document.createElement("a");a.className="v";a.href="https://www.youtube.com/shorts/"+it[0];a.target="_blank";a.rel="noopener";var im=document.createElement("img");im.loading="lazy";im.alt="";im.src="https://i.ytimg.com/vi/"+it[0]+"/hqdefault.jpg";var sp=document.createElement("span");sp.textContent=it[1];a.appendChild(im);a.appendChild(sp);g.appendChild(a)})}
  show(fb);
  try{fetch("https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent("https://www.youtube.com/feeds/videos.xml?channel_id=UC3na5n_tS-IswQwwPFDQL_g")).then(function(r){return r.json()}).then(function(j){if(j&&j.status==="ok"&&j.items&&j.items.length){show(j.items.map(function(i){var m=i.link.match(/(?:shorts\/|v=)([\w-]{11})/);return m?[m[1],i.title.replace(/\s*#shorts/i,"")]:null}).filter(Boolean))}}).catch(function(){})}catch(e){}
  return true;
