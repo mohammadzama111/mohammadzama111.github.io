@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zama Store</title>
+<meta name="theme-color" content="#070D23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/store.png">
+<style>
+  :root{
+    --bg:#070D23; --bg2:#030A14; --card:#0E1730; --card2:#121D3B; --line:#1E2A4A;
+    --gold:#E9B949; --gold-soft:#F2D083; --text:#EAF0FF; --muted:#93A0BF; --green:#3DD68C;
+    --radius:18px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family:"Noto Sans","Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.45}
+  body{background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);min-height:100vh}
+  a{color:var(--gold);text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(7,13,35,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .head{display:flex;align-items:center;gap:12px;padding:14px 0 10px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;letter-spacing:.2px}
+  .brand .dot{width:26px;height:26px;border-radius:9px;
+    background:linear-gradient(140deg,var(--gold),#B8860B);display:grid;place-items:center;
+    color:#10131c;font-weight:800;font-size:15px}
+  .search{flex:1;display:flex;align-items:center;gap:8px;background:var(--card);
+    border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-width:0}
+  .search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:15px}
+  .search input::placeholder{color:var(--muted)}
+  .search svg{flex:none;opacity:.7}
+  .mic{border:1px solid var(--line);background:var(--card);border-radius:999px;
+    width:40px;height:40px;display:grid;place-items:center;flex:none}
+  .mic.on{border-color:var(--gold);color:var(--gold)}
+
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:7px 15px;border-radius:999px;font-size:14px;white-space:nowrap}
+  .chip.active{background:var(--gold);border-color:var(--gold);color:#10131c;font-weight:600}
+
+  /* list */
+  .sectitle{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    margin:20px 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  @media(max-width:430px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:14px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;
+    transition:transform .12s ease,border-color .12s ease}
+  .card:active{transform:scale(.97)}
+  .card img{width:64px;height:64px;border-radius:16px;object-fit:cover;background:var(--card2)}
+  .card .nm{font-size:14px;font-weight:600;line-height:1.25;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .sz{font-size:12px;color:var(--muted)}
+  .row{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:12px;margin-bottom:10px}
+  .row img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:var(--card2);flex:none}
+  .row .t{min-width:0;flex:1}
+  .row .t b{display:block;font-size:15px;font-weight:600}
+  .row .t span{display:block;font-size:12.5px;color:var(--muted);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pill{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:6px 14px;
+    font-size:13px;font-weight:600;flex:none}
+  .pill.solid{background:var(--gold);color:#10131c;border-color:var(--gold)}
+  .pill.ghost{border-color:var(--line);color:var(--muted)}
+
+  /* detail */
+  .detail{padding:6px 0 40px}
+  .hero{display:flex;gap:16px;align-items:flex-start;margin:14px 0 18px}
+  .hero img{width:88px;height:88px;border-radius:22px;object-fit:cover;background:var(--card2);flex:none}
+  .hero h1{font-size:22px;margin:0 0 4px;line-height:1.2}
+  .hero .dev{color:var(--gold);font-size:14px;font-weight:600}
+  .hero .tag{color:var(--muted);font-size:13.5px;margin-top:6px}
+  .install{display:flex;gap:10px;margin:16px 0 6px}
+  .btn{flex:1;text-align:center;border-radius:14px;padding:14px;font-weight:700;font-size:16px;
+    background:var(--gold);color:#10131c;border:1px solid var(--gold)}
+  .btn.sec{background:var(--card);color:var(--text);border-color:var(--line);flex:none;padding:14px 18px}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:16px 0}
+  .fact{background:var(--card);padding:11px 13px}
+  .fact small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+  .fact div{font-size:14.5px;margin-top:3px;word-break:break-word}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+  .box h3{margin:0 0 8px;font-size:15px}
+  .box p{margin:0;color:var(--muted);font-size:14px}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--muted);
+    word-break:break-all;line-height:1.5}
+  .ok{color:var(--green)}
+  .note{color:var(--muted);font-size:12.5px;margin-top:10px;line-height:1.5}
+  .back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:14px;
+    padding:12px 0 0}
+  footer{border-top:1px solid var(--line);margin-top:26px;padding:18px 0 34px;color:var(--muted);
+    font-size:12.5px;line-height:1.6}
+  .empty{color:var(--muted);text-align:center;padding:40px 10px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;
+    background:var(--card2);border:1px solid var(--line);padding:10px 18px;border-radius:999px;
+    font-size:14px;transition:.2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="head">
+      <div class="brand"><span class="dot">Z</span>Zama Store</div>
+      <div class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="App dhundo" autocomplete="off">
+      </div>
+      <button class="mic" id="mic" title="Bol kar dhundo" aria-label="Bol kar dhundo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      </button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="empty">Load ho raha hai…</div></main>
+<footer class="wrap">
+  <div>Zama Store — sirf Zama ke apps. Har app ka APK asli file se check hota hai: size, sha256, package aur signature.</div>
+  <div style="margin-top:6px">Install ke waqt Android "unknown apps" ki ijazat maangega — ye normal hai, Play Store se bahar ke APK par aisa hi hota hai.</div>
+</footer>
+<div class="toast" id="toast"></div>
+<script>
+const S = {apps: [], cat: 'All', q: '', route: ''};
+const CATS = ['All','Apps','Games','Tools','Deen','Study'];
+const el = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function size(b){
+  if (b >= 1048576) return (b/1048576).toFixed(b >= 10485760 ? 0 : 1) + ' MB';
+  if (b >= 1024) return Math.round(b/1024) + ' KB';
+  return b + ' B';
+}
+function toast(msg){
+  const t = el('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+async function load(){
+  const r = await fetch('data/apps.json', {cache:'no-store'});
+  S.apps = await r.json();
+  renderChips();
+  route();
+}
+function renderChips(){
+  el('#chips').innerHTML = CATS.map(c =>
+    `<button class="chip ${c===S.cat?'active':''}" data-cat="${c}">${c === 'All' ? 'Sab' : c}</button>`).join('');
+  el('#chips').onclick = (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    S.cat = b.dataset.cat; renderChips(); route();
+  };
+}
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  return S.apps.filter(a =>
+    (S.cat === 'All' || a.category === S.cat) &&
+    (!q || (a.name + ' ' + a.tagline + ' ' + a.id).toLowerCase().includes(q)));
+}
+function card(a){
+  return `<a class="card" href="#/app/${a.id}">
+    <img src="${esc(a.icon || 'icons/placeholder.png')}" alt="" loading="lazy">
+    <div class="nm">${esc(a.name)}</div>
+    <div class="sz">${size(a.bytes)}</div></a>`;
+}
+function row(a){
+  return `<a class="row" href="#/app/${a.id}">
+    <img src="${esc(a.icon || 'icons/placeholder.png')}" alt="" loading="lazy">
+    <div class="t"><b>${esc(a.name)}</b><span>${esc(a.tagline || '')}</span>
+      <span style="color:var(--muted)">v${esc(a.version)} · ${size(a.bytes)}</span></div>
+    <span class="pill ghost">Kholo</span></a>`;
+}
+function listView(){
+  const items = filtered();
+  if (!items.length) return `<div class="empty">Kuch nahi mila.<br>Doosra naam try karo.</div>`;
+  const newest = [...items].sort((a,b) => (b.updated || '').localeCompare(a.updated || ''));
+  return `<div class="sectitle">${S.cat === 'All' ? 'Saare apps' : S.cat} · ${items.length}</div>
+    <div class="grid">${newest.map(card).join('')}</div>
+    <div class="sectitle">List</div>
+    ${newest.map(row).join('')}`;
+}
+function detailView(id){
+  const a = S.apps.find(x => x.id === id);
+  if (!a) return `<div class="empty">Ye app nahi mila. <a href="#/">Wapas</a></div>`;
+  const facts = [
+    ['Version', 'v' + esc(a.version) + (a.versionCode ? ' (' + a.versionCode + ')' : '')],
+    ['Size', size(a.bytes)],
+    ['Aakhri update', a.updated ? esc(a.updated) : '—'],
+    ['Android', a.minSdk ? 'Android ' + esc(a.minSdk) + '+' : '—'],
+    ['CPU', a.abis && a.abis.length ? esc(a.abis.join(', ')) : 'universal'],
+    ['Package', esc(a.package || '—')],
+  ].map(([k,v]) => `<div class="fact"><small>${k}</small><div>${v}</div></div>`).join('');
+  return `<div class="detail">
+    <a class="back" href="#/">← Store</a>
+    <div class="hero">
+      <img src="${esc(a.icon || 'icons/placeholder.png')}" alt="">
+      <div><h1>${esc(a.name)}</h1><div class="dev">Mohammad Zama</div>
+        ${a.tagline ? `<div class="tag">${esc(a.tagline)}</div>` : ''}</div>
+    </div>
+    <div class="install">
+      <a class="btn" href="${esc(a.url)}" rel="noopener">Install · ${size(a.bytes)}</a>
+      <button class="btn sec" id="share" title="Link share karo">Share</button>
+    </div>
+    <div class="note">APK seedha Zama ke server se aata hai. Agar pehle se purana version laga hai to ye usi par update ho jayega (signature ek hi hai), data nahi jayega.</div>
+    <div class="facts">${facts}</div>
+    ${a.changelog ? `<div class="box"><h3>Kya naya hai</h3><p>${esc(a.changelog)}</p></div>` : ''}
+    ${a.perms && a.perms.length ? `<div class="box"><h3>Permissions (${a.perms.length})</h3>
+        <p style="line-height:1.9">${a.perms.map(p => '<span style="display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px">' + esc(p.replace('android.permission.','')) + '</span>').join('')}</p></div>` : ''}
+    <div class="box"><h3>File check</h3>
+      <div class="mono">sha256 ${esc(a.sha256)}</div>
+      <div class="mono" style="margin-top:8px">${esc(a.package)} · ${a.signed ? 'signed ' + esc(a.signed) : 'signed'}</div>
+      ${a.cert ? `<div class="mono" style="margin-top:8px">signer ${esc(a.cert.slice(0,16))}…</div>` : ''}
+      <button class="btn sec" style="margin-top:12px;width:100%" id="copy">sha256 copy karo</button>
+      ${a.site ? `<a class="back" href="${esc(a.site)}" target="_blank" rel="noopener">App ki website ↗</a>` : ''}
+    </div>
+    <div class="note">Ye page app ke asli APK se banaya gaya hai — size, package, version aur signature file se hi padhe gaye hain, haath se nahi likhe.</div>
+  </div>`;
+}
+function route(){
+  const h = location.hash || '#/';
+  const m = h.match(/^#\/app\/([\w-]+)/);
+  if (m) {
+    el('#app').innerHTML = detailView(m[1]);
+    const a = S.apps.find(x => x.id === m[1]);
+    const sh = el('#share');
+    if (sh) sh.onclick = async () => {
+      const url = location.origin + '/#/app/' + a.id;
+      if (navigator.share) { try { await navigator.share({title: a.name, url}); } catch(e){} }
+      else { await navigator.clipboard.writeText(url); toast('Link copy ho gaya'); }
+    };
+    const cp = el('#copy');
+    if (cp) cp.onclick = async () => {
+      try { await navigator.clipboard.writeText(a.sha256); toast('sha256 copy ho gaya'); }
+      catch(e) { toast('Copy nahi hua'); }
+    };
+  } else {
+    el('#app').innerHTML = listView();
+  }
+  window.scrollTo(0, 0);
+}
+el('#q').addEventListener('input', (e) => { S.q = e.target.value; route(); });
+el('#mic').addEventListener('click', () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return toast('Is browser me mic search nahi hai');
+  const r = new SR(); r.lang = 'hi-IN'; r.interimResults = false; r.maxAlternatives = 1;
+  el('#mic').classList.add('on');
+  r.onresult = (ev) => { const t = ev.results[0][0].transcript; el('#q').value = t; S.q = t; route(); };
+  r.onerror = () => toast('Sunai nahi diya, phir try karo');
+  r.onend = () => el('#mic').classList.remove('on');
+  r.start();
+});
+window.addEventListener('hashchange', route);
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+load().catch(() => { el('#app').innerHTML = '<div class="empty">Data load nahi hua. Net check karke phir kholo.</div>'; });
+</script>
+</body>
+</html>
