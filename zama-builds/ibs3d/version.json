@@ -1,0 +1,8 @@
+{
+ "package": "com.zamastudio.indianbikesimulator3d",
+ "versionCode": 101,
+ "versionName": "0.4.78",
+ "sizeBytes": 34466173,
+ "sha256": "75d7cb6b02347c258bb36921862d44b5a78d93bbef35f89fdc319c6aa3b9ec25",
+ "apkUrl": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/bike-sim-builds/ibs3d-0.4.78-armv7.apk"
+}
