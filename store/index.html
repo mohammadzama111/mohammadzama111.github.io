@@ -198,18 +198,25 @@ function detailView(id){
     <a class="back" href="#/">← Store</a>
     <div class="hero">
       <img src="${esc(a.icon || 'icons/placeholder.png')}" alt="">
-      <div><h1>${esc(a.name)}</h1><div class="dev">Mohammad Zama</div>
+      <div><h1>${esc(a.name)}</h1><a class="dev" href="#/dev">Mohammad Zama</a>
         ${a.tagline ? `<div class="tag">${esc(a.tagline)}</div>` : ''}</div>
     </div>
     <div class="install">
       <a class="btn" href="${esc(a.url)}" rel="noopener">Install · ${size(a.bytes)}</a>
       <button class="btn sec" id="share" title="Link share karo">Share</button>
     </div>
+    ${a.bytes > 20971520 ? `<div class="note" style="color:var(--gold-soft)">${size(a.bytes)} hai — Wi-Fi par download karo, mobile data bachega.</div>` : ''}
     <div class="note">APK seedha Zama ke server se aata hai. Agar pehle se purana version laga hai to ye usi par update ho jayega (signature ek hi hai), data nahi jayega.</div>
     <div class="facts">${facts}</div>
     ${a.changelog ? `<div class="box"><h3>Kya naya hai</h3><p>${esc(a.changelog)}</p></div>` : ''}
+    ${a.old && a.old.length ? `<div class="box"><h3>Purane versions</h3>
+        <p style="margin-bottom:8px">Naya version kharab lage to purana wapas. Purane APK par bhi wahi signature hai, is liye update ki tarah lagega.</p>
+        ${a.old.map(o => `<a class="row" style="margin:8px 0 0;padding:10px" href="${esc(o.url)}" rel="noopener">
+          <div class="t"><b>v${esc(o.version)}</b><span>${size(o.bytes)}</span></div>
+          <span class="pill ghost">Download</span></a>`).join('')}
+      </div>` : ''}
     ${a.perms && a.perms.length ? `<div class="box"><h3>Permissions (${a.perms.length})</h3>
-        <p style="line-height:1.9">${a.perms.map(p => '<span style="display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px">' + esc(p.replace('android.permission.','')) + '</span>').join('')}</p></div>` : ''}
+        <p style="line-height:1.9">${a.perms.map(p => '<span style="display:inline-block;margin:0 6px 4px 0;padding:2px 9px;border:1px solid var(--line);border-radius:999px;font-size:12px;word-break:break-all;max-width:100%">' + esc(p.replace('android.permission.','')) + '</span>').join('')}</p></div>` : ''}
     <div class="box"><h3>File check</h3>
       <div class="mono">sha256 ${esc(a.sha256)}</div>
       <div class="mono" style="margin-top:8px">${esc(a.package)} · ${a.signed ? 'signed ' + esc(a.signed) : 'signed'}</div>
@@ -220,8 +227,25 @@ function detailView(id){
     <div class="note">Ye page app ke asli APK se banaya gaya hai — size, package, version aur signature file se hi padhe gaye hain, haath se nahi likhe.</div>
   </div>`;
 }
+function devView(){
+  const apps = S.apps;
+  return `<div class="detail">
+    <a class="back" href="#/">← Store</a>
+    <div class="hero" style="margin-top:14px">
+      <img src="icons/store.png" alt="">
+      <div><h1>Mohammad Zama</h1><div class="dev">${apps.length} apps</div>
+        <div class="tag">Sab apps khud banaye hue — Deen, padhai, games aur roz ke kaam ke liye. Har APK par ek hi signature.</div></div>
+    </div>
+    ${apps.map(a => `<a class="row" href="#/app/${a.id}">
+      <img src="${esc(a.icon || 'icons/placeholder.png')}" alt="" loading="lazy">
+      <div class="t"><b>${esc(a.name)}</b><span>${esc(a.tagline || '')}</span>
+        <span style="color:var(--muted)">v${esc(a.version)} · ${size(a.bytes)}</span></div>
+      <span class="pill ghost">Kholo</span></a>`).join('')}
+  </div>`;
+}
 function route(){
   const h = location.hash || '#/';
+  if (h === '#/dev') { el('#app').innerHTML = devView(); window.scrollTo(0,0); return; }
   const m = h.match(/^#\/app\/([\w-]+)/);
   if (m) {
     el('#app').innerHTML = detailView(m[1]);

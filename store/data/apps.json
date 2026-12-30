@@ -19,6 +19,7 @@
   "site": "https://zama-shia-book-library.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -46,6 +47,7 @@
   "site": "https://khums-zakat.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -70,8 +72,9 @@
   "icon": "icons/cards.png",
   "url": "https://card-maker-nu.vercel.app/app/card-maker-1.0.1.apk",
   "site": "https://card-maker-nu.vercel.app/app/",
-  "updated": "30 Dec 2026",
-  "changelog": null,
+  "updated": "25 Dec 2026",
+  "changelog": "1.0.1: names and rows never overlap (layout gate), text shrinks to fit, print-ready A4/A3/A5.",
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -96,8 +99,9 @@
   "icon": "icons/badmaash.png",
   "url": "https://badmaash-games.vercel.app/app/badmaash-games-1.1.1.apk",
   "site": "https://badmaash-games.vercel.app/app/",
-  "updated": "30 Dec 2026",
-  "changelog": null,
+  "updated": "25 Dec 2026",
+  "changelog": "Nau games, har ek ka apna art - machhar, chappal, auto rickshaw, jalebi, paan masala, chai glass, cricket bat-ball-stumps, biryani thali, patang.",
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -124,8 +128,9 @@
   "icon": "icons/streetempire.png",
   "url": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/street-empire-builds/street-empire-0.2.28-armv7.apk",
   "site": "https://zamacity.vercel.app/street-empire.html",
-  "updated": null,
-  "changelog": null,
+  "updated": "28 Dec 2026",
+  "changelog": "Graphics now start one level higher on 2-3 GB phones instead of the lowest tier, and the level can be set by hand in SETTINGS (Auto / Low / Medium / High), with a Show FPS switch. A slow minute can no longer drag the level down to the floor. Getting into a car is immediate - it used to wait 5.47 seconds on an animation - and the screen says 'Gaadi me' the moment you are in.",
+  "old": [],
   "perms": []
  },
  {
@@ -148,6 +153,7 @@
   "site": "https://ustad-e-sheri.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE"
@@ -171,8 +177,9 @@
   "icon": "icons/rishta.png",
   "url": "https://rishta-biodata.vercel.app/app/rishta-biodata-1.0.1.apk",
   "site": "https://rishta-biodata.vercel.app/app/",
-  "updated": "30 Dec 2026",
-  "changelog": null,
+  "updated": "24 Dec 2026",
+  "changelog": "Splash screen, clear form, PDF to Downloads, auto-update.",
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -199,6 +206,7 @@
   "site": "https://zama-archive.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE"
@@ -223,7 +231,8 @@
   "url": "https://zama-core.vercel.app/apk/zamacore-latest.apk",
   "site": "https://zama-core.vercel.app/app/",
   "updated": "30 Dec 2026",
-  "changelog": null,
+  "changelog": "Zama Core 1.0.0 - native, armv7, 0 WebView.",
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -258,6 +267,23 @@
   "site": "https://jarvis-sigma-lac.vercel.app/app/",
   "updated": "29 Dec 2026",
   "changelog": null,
+  "old": [
+   {
+    "version": "1.0.6",
+    "bytes": 19899528,
+    "url": "https://huggingface.co/datasets/husainilibrary/zama-direct-dl-builds/resolve/main/jarvis-builds/Jarvis-assistant3-1.0.6.apk"
+   },
+   {
+    "version": "1.0.5",
+    "bytes": 4081400,
+    "url": "https://huggingface.co/datasets/husainilibrary/zama-direct-dl-builds/resolve/main/jarvis-builds/Jarvis-assistant3-1.0.5.apk"
+   },
+   {
+    "version": "1.0.4",
+    "bytes": 4081758,
+    "url": "https://huggingface.co/datasets/husainilibrary/zama-direct-dl-builds/resolve/main/jarvis-builds/Jarvis-assistant3-1.0.4.apk"
+   }
+  ],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.RECORD_AUDIO",
@@ -293,6 +319,7 @@
   "site": null,
   "updated": null,
   "changelog": "1.7 (fix): APK ka dex naam theek kiya — classes1.dex ki jagah ab classes.dex, is liye ab install hota hai. App ka code wahi hai.",
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.WRITE_EXTERNAL_STORAGE",
@@ -325,6 +352,7 @@
   "site": "https://zama-assistant.vercel.app/",
   "updated": null,
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.RECORD_AUDIO",
    "android.permission.INTERNET",
@@ -352,8 +380,9 @@
   "icon": "icons/share.png",
   "url": "https://zama-share.vercel.app/apk/ZamaShare-0.7.4-universal.apk",
   "site": "https://zama-share.vercel.app/",
-  "updated": "30 Dec 2026",
+  "updated": "24 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
@@ -387,6 +416,7 @@
   "site": "https://zama-studio-app.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE"
@@ -412,6 +442,7 @@
   "site": "https://zama-work-hub.vercel.app/app/",
   "updated": "30 Dec 2026",
   "changelog": null,
+  "old": [],
   "perms": [
    "android.permission.INTERNET",
    "android.permission.ACCESS_NETWORK_STATE",
