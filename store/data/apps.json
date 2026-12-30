@@ -232,8 +232,7 @@
    "android.permission.MANAGE_EXTERNAL_STORAGE",
    "android.permission.PACKAGE_USAGE_STATS",
    "android.permission.QUERY_ALL_PACKAGES",
-   "android.permission.RECEIVE_BOOT_COMPLETED",
-   "android.permission.ACCESS_NETWORK_STATE"
+   "android.permission.RECEIVE_BOOT_COMPLETED"
   ]
  },
  {
@@ -257,7 +256,7 @@
   "icon": "icons/jarvis.png",
   "url": "https://huggingface.co/datasets/husainilibrary/zama-direct-dl-builds/resolve/main/jarvis-builds/Jarvis-assistant3-1.0.7.apk",
   "site": "https://jarvis-sigma-lac.vercel.app/app/",
-  "updated": null,
+  "updated": "29 Dec 2026",
   "changelog": null,
   "perms": [
    "android.permission.INTERNET",
@@ -303,8 +302,7 @@
    "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
    "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
    "android.permission.POST_NOTIFICATIONS",
-   "android.permission.READ_MEDIA_VIDEO",
-   "android.permission.READ_EXTERNAL_STORAGE"
+   "android.permission.READ_MEDIA_VIDEO"
   ]
  },
  {
