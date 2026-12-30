@@ -127,6 +127,15 @@
   <div style="margin-top:6px">Install ke waqt Android "unknown apps" ki ijazat maangega — ye normal hai, Play Store se bahar ke APK par aisa hi hota hai.</div>
 </footer>
 <div class="toast" id="toast"></div>
+<div id="qrmodal" style="position:fixed;inset:0;background:rgba(3,6,16,.88);display:none;place-items:center;z-index:60;padding:22px">
+  <div style="background:#fff;border-radius:20px;padding:18px;text-align:center;max-width:320px;width:100%">
+    <div style="color:#111;font-weight:700;font-size:15px;margin-bottom:10px" id="qrtitle">QR</div>
+    <canvas id="qrcanvas" width="280" height="280" style="width:100%;height:auto;image-rendering:pixelated"></canvas>
+    <div style="color:#444;font-size:12px;margin-top:10px" id="qrsub">Phone ke camera se scan karo</div>
+    <button id="qrclose" style="margin-top:14px;background:#111;color:#fff;border-radius:12px;padding:10px 22px;font-weight:600">Band karo</button>
+  </div>
+</div>
+<script src="qr.js"></script>
 <script>
 const S = {apps: [], cat: 'All', q: '', route: ''};
 const CATS = ['All','Apps','Games','Tools','Deen','Study'];
@@ -203,6 +212,7 @@ function detailView(id){
     </div>
     <div class="install">
       <a class="btn" href="${esc(a.url)}" rel="noopener">Install · ${size(a.bytes)}</a>
+      <button class="btn sec" id="qrbtn" title="QR dikhao">QR</button>
       <button class="btn sec" id="share" title="Link share karo">Share</button>
     </div>
     ${a.bytes > 20971520 ? `<div class="note" style="color:var(--gold-soft)">${size(a.bytes)} hai — Wi-Fi par download karo, mobile data bachega.</div>` : ''}
@@ -256,6 +266,22 @@ function route(){
       if (navigator.share) { try { await navigator.share({title: a.name, url}); } catch(e){} }
       else { await navigator.clipboard.writeText(url); toast('Link copy ho gaya'); }
     };
+    const qb = el('#qrbtn');
+    if (qb) qb.onclick = () => {
+      const url = location.origin + '/#/app/' + a.id;
+      try {
+        const r = ZQR.encode(url), n = r.size, quiet = 4, total = n + quiet * 2;
+        const cv = el('#qrcanvas'); cv.width = total; cv.height = total;
+        const ctx = cv.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, total, total);
+        ctx.fillStyle = '#000';
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++)
+          if (r.modules[y][x]) ctx.fillRect(x + quiet, y + quiet, 1, 1);
+        el('#qrtitle').textContent = a.name;
+        el('#qrsub').textContent = 'Phone ke camera se scan karo — seedha is app par';
+        el('#qrmodal').style.display = 'grid';
+      } catch (e) { toast('QR nahi bana'); }
+    };
     const cp = el('#copy');
     if (cp) cp.onclick = async () => {
       try { await navigator.clipboard.writeText(a.sha256); toast('sha256 copy ho gaya'); }
@@ -276,6 +302,9 @@ el('#mic').addEventListener('click', () => {
   r.onerror = () => toast('Sunai nahi diya, phir try karo');
   r.onend = () => el('#mic').classList.remove('on');
   r.start();
+});
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'qrclose' || e.target.id === 'qrmodal') el('#qrmodal').style.display = 'none';
 });
 window.addEventListener('hashchange', route);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
