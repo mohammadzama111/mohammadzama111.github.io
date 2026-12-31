@@ -367,7 +367,7 @@
   "version": "1.0.0",
   "versionCode": 1,
   "bytes": 29175,
-  "sha256": "8115e9ad5e2edee36d9403072febc98be931be13a35a6ad3209e2cb39b04cb02",
+  "sha256": "8bcf22ece2833118d27b52387b79dc5526d096fdf99337b59defd66a03311fd9",
   "minSdk": "21",
   "targetSdk": "34",
   "abis": [],
