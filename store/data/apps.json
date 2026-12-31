@@ -45,7 +45,7 @@
   "icon": "icons/khums.png",
   "url": "https://khums-zakat.vercel.app/app/khums-zakat-1.0.2.apk",
   "site": "https://khums-zakat.vercel.app/app/",
-  "updated": "27 Dec 2026",
+  "updated": "30 Dec 2026",
   "changelog": null,
   "old": [],
   "perms": [
@@ -356,6 +356,32 @@
    "android.permission.RECORD_AUDIO",
    "android.permission.INTERNET",
    "com.zama.assistant.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ]
+ },
+ {
+  "id": "zamapc",
+  "name": "Zama PC",
+  "tagline": "PC console phone me — login, chat, PC ki screen, aur commands. Seedha console se judta hai.",
+  "category": "Tools",
+  "package": "com.zama.pc",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "bytes": 29175,
+  "sha256": "8115e9ad5e2edee36d9403072febc98be931be13a35a6ad3209e2cb39b04cb02",
+  "minSdk": "21",
+  "targetSdk": "34",
+  "abis": [],
+  "cert": "e914a1114d5cf691cf4dc4d28fa72d33afae9fef2166e0b7bcc03ae9887fd06c",
+  "signed": "",
+  "icon": "icons/zamapc.png",
+  "url": "https://huggingface.co/datasets/husainilibrary/husaini-library-books/resolve/main/app/zama-pc-1.0.0.apk",
+  "site": null,
+  "updated": null,
+  "changelog": "Naya app: wahi console (login, chat, display, commands) phone me — koi WebView nahi, seedha API se.",
+  "old": [],
+  "perms": [
+   "android.permission.INTERNET",
+   "android.permission.ACCESS_NETWORK_STATE"
   ]
  },
  {
